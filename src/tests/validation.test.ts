@@ -28,4 +28,25 @@ describe("validation", () => {
     expect(() => validateContent({ type: "doc", content: [{ type: "script" }] })).toThrow("not valid");
     expect(() => validateContent({ type: "paragraph" })).toThrow("not valid");
   });
+
+  it("rejects values Postgres can't store", () => {
+    const text = (value: string) => ({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: value }] }] });
+    expect(() => validateContent(text("a\0b"))).toThrow("not valid");
+    expect(() => validateContent(text("a literal \\u0000 is fine"))).not.toThrow();
+    expect(titleSchema.safeParse("a\0b").success).toBe(false);
+    expect(updateSchema.safeParse({ content: EMPTY_DOC, revision: Number.MAX_SAFE_INTEGER }).success).toBe(false);
+  });
+
+  it("rejects links that could run code, and keeps ordinary ones", () => {
+    const link = (href: string) => ({
+      type: "doc",
+      content: [{ type: "paragraph", content: [{ type: "text", text: "x", marks: [{ type: "link", attrs: { href } }] }] }],
+    });
+    for (const href of ["javascript:alert(1)", " java\nscript:alert(1)", "data:text/html,x"]) {
+      expect(() => validateContent(link(href)), href).toThrow("not valid");
+    }
+    for (const href of ["https://example.com", "mailto:a@example.com", "tel:123", "/relative", "#section"]) {
+      expect(() => validateContent(link(href)), href).not.toThrow();
+    }
+  });
 });
