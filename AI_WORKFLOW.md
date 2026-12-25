@@ -34,7 +34,7 @@ Grok Build, an AI coding agent, wrote the code, tests and documentation in this 
 - **Automated:** 22 Vitest tests, ESLint, TypeScript and the production build all passed.
 - **Browser:** a scripted Chrome run against the production build and local Supabase passed all 19 steps. It covered formatting after refresh, slow and failed saves, conflicting edits, imports, sharing, revoked access, direct API attacks and mobile width.
 - **First run:** 4 of the 19 steps failed. One was the null character bug above. Three were mistakes in the test script.
-- **Not verified:** the hosted deployment, browsers other than Chrome, and screen readers.
+- **Not verified:** browsers other than Chrome, and screen readers. The hosted deployment at https://folio-navy-two.vercel.app was verified live for public access and seeded database reads.
 
 The browser script was a review tool and is not in this repository.
 

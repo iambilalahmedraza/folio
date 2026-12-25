@@ -4,7 +4,7 @@ Folio is a lightweight collaborative document workspace, built for the Ajaia Ful
 
 | Item | Location |
 |---|---|
-| Live app | _TODO: add after deployment_ |
+| Live app | https://folio-navy-two.vercel.app |
 | Walkthrough video | _TODO: add here and in `WALKTHROUGH_VIDEO.txt`_ |
 | Google Drive folder | _TODO_ |
 | Source code | This folder, and https://github.com/iambilalahmedraza/folio (currently private) |

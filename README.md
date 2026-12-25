@@ -2,7 +2,7 @@
 
 A lightweight collaborative document workspace: write rich-text documents, import files, and share them with view or edit access.
 
-**Live URL:** _not deployed yet_
+**Live URL:** https://folio-navy-two.vercel.app
 
 ![Workspace](screenshots/01-dashboard.png)
 
